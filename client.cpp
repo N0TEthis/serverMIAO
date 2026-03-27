@@ -12,10 +12,11 @@ int main (){
     //семейство ти ппротокол
     int clientSocket = socket(AF_INET, SOCK_STREAM,0);// АВТОВЫБОР
     if(clientSocket<0){
-        std::cerr << " "<< return 1;
+        std::cerr << " "<<std::endl;
+        return 1;
     }
-    std::cout<<"сокет создан";
-    sockadder_in serverAddr;
+    std::cout<<"сокет создан"<<std::endl;
+    sockaddr_in serverAddr;
     memset(& serverAddr, 0, sizeof(serverAddr));
     serverAddr. sin_family = AF_INET;
     serverAddr. sin_port = htons (SERVER_PORT);
@@ -24,7 +25,7 @@ int main (){
         close(clientSocket);
         return 2;
     }
-    std::cout << "коннект ура :)";
+    std::cout << "коннект ура :)"<<std::endl;
     for (int i = 2; i<=4; i++){
         std::string message = "ping";
         send(clientSocket, message.c_str(),message.length(),0);
@@ -32,10 +33,10 @@ int main (){
         memset (buffer, 0, BUFFER_SIZE);
         int bytesRecievd = recv(clientSocket, buffer, BUFFER_SIZE-1, 0);
         if (bytesRecievd>0){
-            std::cout<<buffer<<endl;
+            std::cout<<buffer<<std::endl;
         }
     }
-    sent(clientSocket, "exit",4,0);
+    send(clientSocket, "exit",4,0);
     close(clientSocket);
     return 0;
 }
